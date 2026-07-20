@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <!-- Background with dark slate gradients -->
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#047857" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#b45309" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Rounded App Icon Background -->
+  <rect width="512" height="512" rx="110" fill="url(#bgGrad)" />
+
+  <!-- Inner border ring -->
+  <rect x="15" y="15" width="482" height="482" rx="95" fill="none" stroke="#334155" stroke-width="4" opacity="0.4" />
+
+  <!-- Abstract financial columns / metrics representing DuPont analysis -->
+  <!-- Column 1 (Margem - Gold) -->
+  <rect x="120" y="240" width="60" height="160" rx="10" fill="url(#goldGrad)" />
+  
+  <!-- Column 2 (Giro - Blue) -->
+  <rect x="210" y="160" width="60" height="240" rx="10" fill="url(#blueGrad)" />
+  
+  <!-- Column 3 (Alavancagem - Emerald) -->
+  <rect x="300" y="100" width="60" height="300" rx="10" fill="url(#emeraldGrad)" />
+
+  <!-- Glowing DuPont Connection / ROI Trend Line -->
+  <path d="M 150 240 L 240 160 L 330 100 L 410 180" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" />
+  
+  <!-- Trend line points -->
+  <circle cx="150" cy="240" r="10" fill="#ffffff" />
+  <circle cx="240" cy="160" r="10" fill="#ffffff" />
+  <circle cx="330" cy="100" r="10" fill="#ffffff" />
+  <circle cx="410" cy="180" r="10" fill="#ffffff" />
+</svg>

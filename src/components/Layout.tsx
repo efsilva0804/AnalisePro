@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../lib/AuthContext';
 import { 
@@ -12,7 +12,8 @@ import {
   ChevronDown, 
   Briefcase,
   User,
-  Plus
+  Plus,
+  Download
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -28,6 +29,38 @@ const Layout: React.FC = () => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [companyDropdownOpen, setCompanyDropdownOpen] = useState(false);
+
+  // PWA states and setup
+  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
+  const [isInstallable, setIsInstallable] = useState(false);
+
+  useEffect(() => {
+    const handleBeforeInstallPrompt = (e: any) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+      setIsInstallable(true);
+    };
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+
+    // Check if already installed
+    if (window.matchMedia('(display-mode: standalone)').matches || (window.navigator as any).standalone) {
+      setIsInstallable(false);
+    }
+
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    };
+  }, []);
+
+  const handleInstallClick = async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    console.log(`User response to install prompt: ${outcome}`);
+    setDeferredPrompt(null);
+    setIsInstallable(false);
+  };
 
   const navigation = [
     { name: 'Dashboard', path: '/', icon: TrendingUp },
@@ -112,6 +145,28 @@ const Layout: React.FC = () => {
                     </Link>
                   ))}
                 </nav>
+
+                {/* Install Application Button/Banner for Mobile */}
+                {isInstallable && (
+                  <motion.div 
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="mt-4 p-3 bg-slate-800/60 rounded-xl border border-slate-750/50 relative overflow-hidden"
+                  >
+                    <div className="absolute right-[-10px] bottom-[-10px] text-emerald-500/10 transform rotate-12 pointer-events-none">
+                      <Download className="w-10 h-10" />
+                    </div>
+                    <p className="text-xs font-bold text-slate-100">Instalar Aplicativo</p>
+                    <p className="text-[10px] text-slate-400 mt-0.5 leading-snug">Acesse diretamente da sua tela de início.</p>
+                    <button 
+                      onClick={handleInstallClick}
+                      className="mt-2.5 w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-1.5 px-3 rounded-lg transition flex items-center justify-center space-x-1.5 cursor-pointer"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Instalar Atalho</span>
+                    </button>
+                  </motion.div>
+                )}
               </div>
 
               {/* User Profiling */}
@@ -154,6 +209,28 @@ const Layout: React.FC = () => {
               </Link>
             ))}
           </nav>
+
+          {/* Install Application Button/Banner for Desktop */}
+          {isInstallable && (
+            <motion.div 
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-6 mx-2 p-3.5 bg-slate-800/60 rounded-xl border border-slate-750/50 relative overflow-hidden shadow-sm"
+            >
+              <div className="absolute right-[-12px] bottom-[-12px] text-emerald-500/10 transform rotate-12 pointer-events-none">
+                <Download className="w-12 h-12" />
+              </div>
+              <p className="text-xs font-bold text-slate-100">Instalar Aplicativo</p>
+              <p className="text-[10px] text-slate-400 mt-1 leading-snug">Acesse como um app nativo a qualquer momento!</p>
+              <button 
+                onClick={handleInstallClick}
+                className="mt-3 w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-1.5 px-3 rounded-lg transition shadow-md shadow-emerald-600/10 flex items-center justify-center space-x-1.5 cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Instalar como Atalho</span>
+              </button>
+            </motion.div>
+          )}
         </div>
 
         {/* User Profiling */}
